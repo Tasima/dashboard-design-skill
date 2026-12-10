@@ -1,6 +1,6 @@
 # QA pass
 
-Run it before showing anyone, and before every UI commit. Look at every screenshot: open the PNG with your
+Run it before showing anyone, and after every UI change before calling it done. Look at every screenshot: open the PNG with your
 image-viewing tool (Read in Claude Code, view_image in Codex, read_file in Gemini CLI, or attach it in Cursor and
 Copilot); reading the code is not seeing the screen.
 
@@ -58,11 +58,13 @@ Done when the landing order matches the question and the problem list.
 
 ## Screenshot protocol
 
-- Drive the real app with Playwright (`npm i -D playwright && npx playwright install chromium`, or reuse an install
-  elsewhere on the machine). `deviceScaleFactor: 2` for crisp crops.
-- Logged-in pages: create a throwaway account through the app's own sign-up API, add a site, switch on sample or
-  seed data, and delete the account at the end. If sign-up is rate-limited per IP and the dev server trusts
-  `X-Forwarded-For`, give each run its own value, or the run silently lands on the login page.
+- Drive the real app with Playwright. Use an install that already exists (the project's, or one elsewhere on the
+  machine). If there is none, ask the user before installing it; never add a dependency to their `package.json`
+  as a side effect of a QA pass. `deviceScaleFactor: 2` for crisp crops.
+- Logged-in pages: create one throwaway account through the app's own sign-up API (or seed a test user through
+  the app's own seed or fixture path), add a site, switch on sample or seed data, reuse that account across runs,
+  and delete it at the end. If sign-up is rate-limited, stop and ask the user for a test account. Never spoof
+  headers or otherwise route around a rate limit. A run that lands on the login page has failed; say so.
 - Widths: **3440** (ultrawide), **1440** (laptop), **375** (phone, full page).
 - Capture: each mode or tab, a selected tile, the date menu open, the custom calendar mid-pick (start set,
   hovering) and complete, the filter menu, the phone menu open, an empty account, dark theme, a tooltip open, an

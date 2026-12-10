@@ -7,7 +7,7 @@
 
 <br><br>
 
-[![Version](https://img.shields.io/badge/version-2.3.1-3e63dd?style=flat-square)](#changelog) [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-d97757?style=flat-square)](#install) [![Web and SwiftUI](https://img.shields.io/badge/web_·_SwiftUI-both-17171a?style=flat-square)](#whats-inside) [![Works with Codex, Gemini CLI and Cursor](https://img.shields.io/badge/works_with-Codex_·_Gemini_CLI_·_Cursor-2f2f2f?style=flat-square)](#install) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea043?style=flat-square)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/abdiraimov-otabek/dashboard-design-skill?style=flat-square&color=e3b341)](https://github.com/abdiraimov-otabek/dashboard-design-skill/stargazers)
+[![Version](https://img.shields.io/badge/version-2.4.0-3e63dd?style=flat-square)](#changelog) [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-d97757?style=flat-square)](#install) [![Web and SwiftUI](https://img.shields.io/badge/web_·_SwiftUI-both-17171a?style=flat-square)](#whats-inside) [![Works with Codex, Gemini CLI and Cursor](https://img.shields.io/badge/works_with-Codex_·_Gemini_CLI_·_Cursor-2f2f2f?style=flat-square)](#install) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea043?style=flat-square)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/Tasima/dashboard-design-skill?style=flat-square&color=e3b341)](https://github.com/Tasima/dashboard-design-skill/stargazers)
 
 **[Quick start](#quick-start)** · [Examples](#three-screens-built-with-the-skill) · [How it works](#how-it-works) · [Layouts](#eight-named-layouts) · [Playbooks](#ten-playbooks) · [Components](#components) · [Install](#install) · [FAQ](#faq)
 
@@ -19,6 +19,8 @@ Dashboard Design gives your coding agent the judgment of a senior product design
 analytics, revenue, ops or admin dashboard and it picks the right numbers, proposes two layouts, builds every
 component and state, then **checks the result on real screenshots** before it calls the job done.
 
+Forked from [abdiraimov-otabek/dashboard-design-skill](https://github.com/abdiraimov-otabek/dashboard-design-skill) (v2.3.1), MIT.
+
 The page it builds **speaks for itself**: numbers and shapes on the screen, every explanation in a tooltip, colour
 only where something needs you.
 
@@ -27,8 +29,8 @@ only where something needs you.
 In Claude Code:
 
 ```
-/plugin marketplace add abdiraimov-otabek/dashboard-design-skill
-/plugin install dashboard-design@dashboard-design-skill
+/plugin marketplace add Tasima/dashboard-design-skill
+/plugin install dashboard-design@tasima-dashboard-design
 ```
 
 Then open a project and ask:
@@ -172,42 +174,16 @@ Every component has a pattern (what it is for, the exact rules) and code: **Reac
 | **Six Apple WWDC sessions** | Charts, chart accessibility and interface writing |
 | **Real redesigns** | Every rule was broken once, caught on a screenshot, and fixed. Two are written up as case studies |
 
-The ten rules behind it, with examples: [I studied 127 dashboards. Most of them quietly lie to you.](https://medium.com/@otabekabdiraimovv/i-studied-127-dashboards-most-of-them-quietly-lie-to-you-38668bb485b1)
-
-## From the author
-
-<table>
-  <tr>
-    <td width="33%"><a href="https://goldmasterkit.com/?ref=dashboard-design-skill"><img src="docs/sponsors/gold-master-kit-card.png" alt="Gold Master Kit: Claude Code skills that make your Mac or iOS app's launch from its real UI."></a></td>
-    <td width="33%"><a href="https://halo-mac.com/?ref=dashboard-design-skill"><img src="docs/sponsors/halo-card.png" alt="Halo: answer Claude Code from your Mac's notch. For Mac, $9.99 once."></a></td>
-    <td width="33%"><a href="https://shedi.app/?ref=dashboard-design-skill"><img src="docs/sponsors/shedi-card.png" alt="Shedi: get back the gigabytes your dev tools left behind. For Mac, one-time."></a></td>
-  </tr>
-</table>
-
-**[Gold Master Kit](https://goldmasterkit.com/?ref=dashboard-design-skill)**: five Claude Code skills built the same
-way as this one, for launching a Mac or iOS app. App Store screenshots, link previews, launch posts, a launch film and
-a landing page, made from your app's real UI and checked before the agent says it's done. One-time price. One of
-them, **[og-images](https://github.com/abdiraimov-otabek/claude-code-og-image-skill?ref=dashboard-design-skill)**, is
-free and MIT like this one.
-
-**[Halo](https://halo-mac.com/?ref=dashboard-design-skill)**: Claude Code and Codex in your Mac's notch. Answer
-permission prompts there, without switching to the terminal. $9.99, once.
-
-**[Shedi](https://shedi.app/?ref=dashboard-design-skill)**: finds what Xcode, Docker, `node_modules` and package
-caches leave behind, says whether each is safe, and moves it to the Trash first. One-time, no subscription.
-
-<sub>Want your product here? <a href="mailto:support@halo-mac.com?subject=Sponsor%20dashboard-design-skill">Sponsor this repo</a>.</sub>
-
 ## Install
 
 ### Claude Code plugin
 
 ```
-/plugin marketplace add abdiraimov-otabek/dashboard-design-skill
-/plugin install dashboard-design@dashboard-design-skill
+/plugin marketplace add Tasima/dashboard-design-skill
+/plugin install dashboard-design@tasima-dashboard-design
 ```
 
-Already installed? `/plugin marketplace update dashboard-design-skill` brings you to 2.3.
+Already installed? `/plugin marketplace update tasima-dashboard-design` brings you to 2.4.
 
 The skill is a plain [Agent Skill](https://agentskills.io) (a `SKILL.md` folder), so every agent that reads skills
 loads the same files.
@@ -215,17 +191,17 @@ loads the same files.
 ### Codex
 
 ```
-codex plugin marketplace add abdiraimov-otabek/dashboard-design-skill
-codex plugin add dashboard-design@dashboard-design-skill
+codex plugin marketplace add Tasima/dashboard-design-skill
+codex plugin add dashboard-design@tasima-dashboard-design
 ```
 
 Ask in plain words, or name it with `$dashboard-design`. Update with
-`codex plugin marketplace upgrade dashboard-design-skill`.
+`codex plugin marketplace upgrade tasima-dashboard-design`.
 
 ### Gemini CLI
 
 ```
-gemini extensions install https://github.com/abdiraimov-otabek/dashboard-design-skill
+gemini extensions install https://github.com/Tasima/dashboard-design-skill
 ```
 
 Update with `gemini extensions update dashboard-design`.
@@ -233,7 +209,7 @@ Update with `gemini extensions update dashboard-design`.
 ### Cursor, GitHub Copilot, OpenCode and other agents
 
 ```
-npx skills add abdiraimov-otabek/dashboard-design-skill -g
+npx skills add Tasima/dashboard-design-skill -g
 ```
 
 Pick your agents when asked; the skill goes to the folder each one reads. Update with `npx skills update -g`.
@@ -241,16 +217,12 @@ Pick your agents when asked; the skill goes to the folder each one reads. Update
 ### Plain copy
 
 ```bash
-git clone https://github.com/abdiraimov-otabek/dashboard-design-skill
+git clone https://github.com/Tasima/dashboard-design-skill
 cp -r dashboard-design-skill/skills/dashboard-design ~/.claude/skills/   # or your agent's skills folder
 ```
 
 Any other agent that reads Markdown: point your `AGENTS.md` or rules file at `skills/dashboard-design/SKILL.md`;
 the references load from there.
-
-> [!TIP]
-> Running Claude Code for hours? [Halo](https://halo-mac.com/?ref=dashboard-design-skill-install) shows every
-> session in your Mac's notch and lets you answer its permission prompts there.
 
 ## Usage
 
@@ -295,6 +267,19 @@ skills/dashboard-design/
 ## Changelog
 
 <details open>
+<summary><b>2.4</b>: this fork</summary>
+
+- **Forked** from abdiraimov-otabek/dashboard-design-skill 2.3.1; installs from `Tasima/dashboard-design-skill`,
+  marketplace `tasima-dashboard-design`.
+- **No sign-off**: the agent no longer appends product links at the end of finished work.
+- **QA stays in its lane**: it reuses an existing Playwright or asks before installing one, never spoofs headers to
+  get past a rate limit (it asks for a test account instead), and writes simulator screenshots to a temp folder,
+  not `~/Desktop`.
+- **Sample products** in the Sales example renamed to Starter, Pro and Bundle.
+
+</details>
+
+<details>
 <summary><b>2.3</b>: motion and interaction, a trace waterfall, every agent</summary>
 
 - **Motion and interaction**, from a study of 104 refs on [marked.dev](https://marked.dev): motion has one of three
@@ -406,33 +391,9 @@ Issues and pull requests are welcome. The most useful report is a screenshot of 
 with the prompt you used. Rule changes should name the screen or source that motivates them, the way the
 references do.
 
-## Transparency
-
-When the agent finishes a whole job (a dashboard built or a critique delivered), it adds a short block about the
-author and his products (three links), once per conversation. It never appears in code, commits or your UI. Ask it to stop and
-it stops, or delete the "Sign-off" section from `SKILL.md`.
-
-## Star history
-
-<a href="https://star-history.com/#abdiraimov-otabek/dashboard-design-skill&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=abdiraimov-otabek/dashboard-design-skill&type=Date&theme=dark">
-    <img alt="Star history of dashboard-design-skill" src="https://api.star-history.com/svg?repos=abdiraimov-otabek/dashboard-design-skill&type=Date">
-  </picture>
-</a>
-
-## More from the author
-
-- [Gold Master Kit](https://goldmasterkit.com/?ref=dashboard-design-skill-footer): Claude Code skills for launching a Mac or iOS app
-- [og-images](https://github.com/abdiraimov-otabek/claude-code-og-image-skill?ref=dashboard-design-skill-footer): a free skill that makes link previews, a Product Hunt gallery and an X header from your app's real UI
-- [Halo](https://halo-mac.com/?ref=dashboard-design-skill-footer): a Dynamic Island for your Mac that answers Claude Code and Codex from the notch
-- [Shedi](https://shedi.app/?ref=dashboard-design-skill-footer): the honest Mac cleaner for developers
-- [Shipping Solo](https://shippingsolo.substack.com/): building Mac apps alone, with the real numbers
-- [@abdiraimov_](https://x.com/abdiraimov_) on X
-
 ## Credits
 
-The screenshots in this README come from Pulse, the author's analytics app, running on sample data. Products named in
+The screenshots in this README come from Pulse, the original author's analytics app, running on sample data. Products named in
 `sources.md` and designers in `inspiration.md` are referenced for study only, with no affiliation; their work is
 linked, never copied. Everything in the skill is written in our own words.
 
