@@ -227,7 +227,8 @@ fails on a mismatch. Then the full pass:
 xcrun simctl boot "iPhone 16 Pro"                                             # and a small one (iPhone SE) and an iPad
 xcrun simctl ui booted appearance dark                                        # then light
 xcrun simctl ui booted content_size accessibility-extra-extra-extra-large    # biggest Dynamic Type; reset to large
-xcrun simctl io booted screenshot ~/Desktop/qa-iphone-dark-ax5.png
+mkdir -p "${TMPDIR:-/tmp}/dashboard-qa"                                     # outside the project and the user's folders
+xcrun simctl io booted screenshot "${TMPDIR:-/tmp}/dashboard-qa/iphone-dark-ax5.png"
 ```
 
 - Sizes: smallest iPhone, largest iPhone, iPad portrait and landscape; Mac at a narrow and a wide window
