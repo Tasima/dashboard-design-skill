@@ -199,6 +199,19 @@ sectors at `.opacity(0.3)` under `chartAngleSelection`.
   and end are the acceptable fallback; `MultiDatePicker` picks separate days, not a range.
 - On iPhone the sheet uses `.presentationDetents([.medium, .large])`.
 
+## Time zone
+
+The rule is components.md → Time zone: show it only when it matters, and cut buckets in the zone you name.
+
+```swift
+let displayZone = TimeZone(identifier: "Africa/Harare")!                    // the org's display zone, from settings
+var calendar = Calendar(identifier: .gregorian); calendar.timeZone = displayZone
+let day = calendar.startOfDay(for: event.date)                              // bucket key in the display zone, DST-safe
+let updated = Date.now.formatted(Date.FormatStyle(date: .omitted, time: .shortened, timeZone: displayZone))
+Text("Updated \(updated) \(zoneNames[displayZone.identifier] ?? displayZone.abbreviation() ?? "")")  // "CAT", not "GMT+2"
+    .help(displayZone.identifier)
+```
+
 ## Layout
 
 - Panels: `LazyVGrid(columns: [GridItem(.adaptive(minimum: 320), spacing: 16)])` grows columns with the window,
@@ -266,6 +279,35 @@ HStack(spacing: 2) {
 }
 .accessibilityElement(children: .ignore).accessibilityLabel("\(name): \(pct, specifier: "%.2f")% uptime")
 ```
+
+## Distribution
+
+```swift
+// Histogram: bins from the same `histogram` logic as snippets.md; past the threshold warm, median as an ink rule.
+Chart {
+    ForEach(bins) { b in
+        BarMark(xStart: .value("From", b.from), xEnd: .value("To", b.to), y: .value("Count", b.n))   // the bin's width
+            .foregroundStyle(threshold.map { b.from >= $0 } == true ? Color.orange.opacity(0.7) : Color.accentColor.opacity(0.25))
+    }
+    RuleMark(x: .value("p50", p50)).foregroundStyle(.primary).lineStyle(StrokeStyle(lineWidth: 1))
+        .annotation(position: .top) { Text("p50").font(.caption2).foregroundStyle(.secondary) }
+    if let threshold { RuleMark(x: .value("Limit", threshold)).foregroundStyle(.orange).lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3])) }
+}
+.accessibilityLabel("p50 \(p50) ms, p95 \(p95) ms")
+
+// Percentile band over time: p50 solid, p95 at 40%, the band between them faint.
+Chart(days) { d in
+    AreaMark(x: .value("Day", d.date, unit: .day), yStart: .value("p50", d.p50), yEnd: .value("p95", d.p95))
+        .foregroundStyle(Color.accentColor.opacity(0.1))
+    LineMark(x: .value("Day", d.date, unit: .day), y: .value("ms", d.p50), series: .value("Percentile", "p50"))
+        .foregroundStyle(Color.accentColor)
+    LineMark(x: .value("Day", d.date, unit: .day), y: .value("ms", d.p95), series: .value("Percentile", "p95"))
+        .foregroundStyle(Color.accentColor.opacity(0.4))
+}
+```
+
+Below ~20 values draw a strip plot instead: `PointMark(x: .value("ms", v), y: .value("Row", 0))` with a small
+vertical jitter and the median as a short `RuleMark`.
 
 ## Trace waterfall
 

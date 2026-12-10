@@ -62,7 +62,8 @@ Each playbook gives: the **question**, the **numbers** (3–6, in order), the **
 - Main view: cost by day stacked by model (six at most, the rest as "Other"); a leaderboard of models or users with
   cost, share and delta. Always show "data through <time>": usage often arrives late. A run or request opens its
   trace waterfall (components.md); a quota, budget or context limit is a meter with its cap and its action
-  ("175.6K of 200K" + Compact; motion.md).
+  ("175.6K of 200K" + Compact; motion.md). Closer look: latency as a percentile band (p50, p95, target dashed),
+  and a histogram per model when one model's p95 drifts (components.md → Distribution).
 - Layout: Leaderboard, or Control center. Look at: OpenRouter (freshness label, leaderboard); heysatya's AI panel as actions.
 
 ## 7. Ops and uptime
@@ -72,7 +73,8 @@ Each playbook gives: the **question**, the **numbers** (3–6, in order), the **
 - Problems: any service down; latency above 2× its baseline for 10 minutes; error rate above 1%; a cron or queue
   that missed its last run.
 - Main view: one row of daily bars per service, colour only on bad days; the open incident's timeline above. A
-  failed deploy or job opens its trace waterfall, the failed step the only warm bar.
+  failed deploy or job opens its trace waterfall, the failed step the only warm bar. The latency tile opens a
+  percentile band (p50, p95, baseline dashed). Clock times carry the zone (components.md → Time zone).
 - Layout: Status board, or Wall for a TV. Look at: OpenStatus, Claude Status, Grafana.
 
 ## 8. Support desk
@@ -82,6 +84,8 @@ Each playbook gives: the **question**, the **numbers** (3–6, in order), the **
 - Problems: any ticket past its SLA; first response median above target; backlog growing 3 days running; CSAT
   below 80% on a base ≥ 20.
 - Main view: a queue table sorted by time to breach, with the action (assign, reply) on each row.
+- Closer look: first response time as a histogram with the SLA dashed and the bins past it warm; the median alone
+  hides the customers who waited two days.
 - Layout: List and detail, with the KPI strip above.
 
 ## 9. Finance and portfolio

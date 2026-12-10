@@ -4,8 +4,29 @@
 
 Header row (title left; "Updated …", Filter, date range right, in one pill group) → setup or sample banner when
 relevant → KPI cards (+ main chart in one card when tiles drive it) → the main view where problems show →
-breakdown panels → recent activity / tables. Most important top-left: readers scan top-down in an F, and the top
-gets the most attention.
+breakdown panels → recent activity / tables. Most important top-left: every scan starts there, and the top gets the
+most attention.
+
+## Scan path: Z or F, set by the layout's density
+
+The path is not a style you pick; it follows from how much is on the screen. Each named layout states its path
+(layout-ideas.md). The path decides **placement**; size and colour still decide where the eye lands first, so the
+salience test (qa.md) has the last word.
+
+- **Z: sparse screens** (a few big elements: Wall, Control center, Map hero, a KPI band). The eye sweeps the top,
+  cuts diagonally, sweeps the bottom. Top-left: the answer or the overall state. Top-right: freshness, range and,
+  when it matters, the zone ("Updated 09:45 CAT"). Bottom-left: the closer look. Bottom-right: the action or the
+  next step. Four to eight elements at most; past that the screen is dense and reads as an F.
+- **F: dense screens** (lists, tables, grids: Status board, Monitor grid, Leaderboard, List and detail). Readers
+  read the first rows across, then only the left edge going down. NN/g calls the F a failure mode: what sits right
+  of the edge gets missed. So design for it, not toward it: names and row labels on the left edge, the first word
+  of each row the one that identifies it, rows sorted so the problems come first, and the problem flag on or next to
+  the left edge (a warm row label, a chip before the name). A right-aligned value that is the problem carries a
+  left-edge cue too.
+- **Layer cake: a Z band, then F** (Classic strip and most analytics pages). The KPI strip and the main chart read
+  as a Z; the ranked lists below read as an F, with panel titles as the layers the eye hops between. Titles start
+  with the noun that tells them apart ("Sources", "Pages"), not with "Top".
+- RTL languages mirror both paths: the start edge, not the left, carries the names and the answer.
 
 ## Width
 

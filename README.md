@@ -7,7 +7,7 @@
 
 <br><br>
 
-[![Version](https://img.shields.io/badge/version-2.4.0-3e63dd?style=flat-square)](#changelog) [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-d97757?style=flat-square)](#install) [![Web and SwiftUI](https://img.shields.io/badge/web_·_SwiftUI-both-17171a?style=flat-square)](#whats-inside) [![Works with Codex, Gemini CLI and Cursor](https://img.shields.io/badge/works_with-Codex_·_Gemini_CLI_·_Cursor-2f2f2f?style=flat-square)](#install) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea043?style=flat-square)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/Tasima/dashboard-design-skill?style=flat-square&color=e3b341)](https://github.com/Tasima/dashboard-design-skill/stargazers)
+[![Version](https://img.shields.io/badge/version-2.5.0-3e63dd?style=flat-square)](#changelog) [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-d97757?style=flat-square)](#install) [![Web and SwiftUI](https://img.shields.io/badge/web_·_SwiftUI-both-17171a?style=flat-square)](#whats-inside) [![Works with Codex, Gemini CLI and Cursor](https://img.shields.io/badge/works_with-Codex_·_Gemini_CLI_·_Cursor-2f2f2f?style=flat-square)](#install) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea043?style=flat-square)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/Tasima/dashboard-design-skill?style=flat-square&color=e3b341)](https://github.com/Tasima/dashboard-design-skill/stargazers)
 
 **[Quick start](#quick-start)** · [Examples](#three-screens-built-with-the-skill) · [How it works](#how-it-works) · [Layouts](#eight-named-layouts) · [Playbooks](#ten-playbooks) · [Components](#components) · [Install](#install) · [FAQ](#faq)
 
@@ -109,7 +109,9 @@ browser widths on the web, device sizes, the largest Dynamic Type and dark mode 
 </picture>
 
 For a new screen the agent proposes two of these by name, with one line each on why they fit your question, and
-lets you pick. No more of the same strip-chart-lists page for every brief.
+lets you pick. No more of the same strip-chart-lists page for every brief. Each layout also names its scan path: a
+Z for sparse screens, an F for dense lists and grids, or a Z band over F lists, so the answer, the freshness label
+and the problems sit where the eye passes.
 
 ## Ten playbooks
 
@@ -156,10 +158,10 @@ Every component has a pattern (what it is for, the exact rules) and code: **Reac
 | | |
 |---|---|
 | **Numbers** | KPI strip and selected tile, target tiles with a tick bar, stat strip with delta pills, delta badge with a baseline, sparkline, round axis ticks |
-| **Charts** | Main chart with the previous period, heatmap of classed tiers, bullet graph, funnel, cohort retention grid, choropleth map, chart annotations |
+| **Charts** | Main chart with the previous period, heatmap of classed tiers, bullet graph, funnel, cohort retention grid, distribution (histogram, percentile band, strip plot), choropleth map, chart annotations |
 | **Lists** | Ranked list with share bars, leaderboard row, segmented share bar, hatched movement bars, comparison table, tables and recent activity |
 | **Monitoring** | Attention and actions, uptime bars, goal progress, realtime, trust cues for revenue |
-| **Controls** | Range calendar, filters, one tooltip system for the whole screen |
+| **Controls** | Range calendar, filters, time zone when it matters, one tooltip system for the whole screen |
 | **Motion** | Hover scrub that swaps the headline, breakdown tooltips, legend as the control, a meter with its cap, rolling numbers, drill-through, bulk-action bar, status by shape, trace waterfall |
 | **States** | Loading, stale, error, empty, tiny data, sample data |
 
@@ -183,7 +185,7 @@ Every component has a pattern (what it is for, the exact rules) and code: **Reac
 /plugin install dashboard-design@tasima-dashboard-design
 ```
 
-Already installed? `/plugin marketplace update tasima-dashboard-design` brings you to 2.4.
+Already installed? `/plugin marketplace update tasima-dashboard-design` brings you to 2.5.
 
 The skill is a plain [Agent Skill](https://agentskills.io) (a `SKILL.md` folder), so every agent that reads skills
 loads the same files.
@@ -267,6 +269,23 @@ skills/dashboard-design/
 ## Changelog
 
 <details open>
+<summary><b>2.5</b>: distributions, time zones, Z and F scan paths</summary>
+
+- **Distributions**: when the spread or the tail is the question (latency, wait time, order value), the tile shows
+  the median or p95, never the mean, and a histogram, percentile band or strip plot is the closer look. Bins past
+  the threshold are warm; box plots only on analyst screens. React and SwiftUI code, `percentile` and `histogram`
+  helpers; the Ops, AI usage and Support playbooks use them.
+- **Time zone, situational**: shown only when readers span zones, the data's zone differs, a bucket would move a
+  day, or events carry clock times; then once, in the freshness pill ("Updated 09:45 CAT"). Days are always cut in
+  the zone the screen names. `dayKey` and `zoneLabel` helpers, a 23:30 fixture event in Known totals.
+- **Z and F scan paths**: each of the eight layouts names its path (Z for sparse, F for dense, layer cake for a Z
+  band over F lists), with placement rules for each; the salience test checks the landing order against it.
+- **QA**: eight new smells (a mean as the headline, a p95 over a dozen values, a zone label that disagrees with the
+  buckets, a problem off the scan path, and more).
+
+</details>
+
+<details>
 <summary><b>2.4</b>: this fork</summary>
 
 - **Forked** from abdiraimov-otabek/dashboard-design-skill 2.3.1; installs from `Tasima/dashboard-design-skill`,

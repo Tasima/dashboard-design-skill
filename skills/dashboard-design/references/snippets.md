@@ -62,6 +62,27 @@ export function previousWindow(start: number, end: number, days: number, midnigh
 }
 ```
 
+## Time zone: one label, the same buckets
+
+```ts
+/** The zone the screen names is the zone its days are cut in (components.md → Time zone). */
+export const DISPLAY_TZ = 'Africa/Harare';                       // the org's display zone, from settings
+const NAMES: Record<string, string> = { 'Africa/Harare': 'CAT', 'Africa/Johannesburg': 'SAST', 'Africa/Lagos': 'WAT' };
+/** Short label for the freshness pill. Intl often gives an offset ("GMT+2"), so names people use come from the map. */
+export const zoneLabel = (tz = DISPLAY_TZ, at = Date.now()) =>
+  NAMES[tz] ?? new Intl.DateTimeFormat('en', { timeZone: tz, timeZoneName: 'short' }).formatToParts(at).find(p => p.type === 'timeZoneName')!.value;
+/** Day bucket key (YYYY-MM-DD) in the display zone, DST-safe: 22:30 UTC on 10 Mar is 11 Mar in Harare. */
+export const dayKey = (ts: number, tz = DISPLAY_TZ) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(ts);
+/** "Updated 09:45 CAT"; the full zone name goes in the pill's tooltip. */
+export const updatedAt = (ts: number, tz = DISPLAY_TZ) =>
+  `Updated ${new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit' }).format(ts)} ${zoneLabel(tz, ts)}`;
+```
+
+Group rows by `dayKey`, compute `previousWindow` with a `midnightOf` in the same zone, and pass the calendar's `max`
+as `dayKey(Date.now())`. Show `zoneLabel` only when components.md → Time zone says so; the buckets follow the display
+zone either way.
+
 ## KPI tile with the selected fill
 
 ```tsx
@@ -202,6 +223,56 @@ export function Bullet({ value, target, ranges, max, label }: { value: number; t
       <span className="absolute left-0 top-1/3 h-1/3 rounded-sm bg-ink" style={{ width: pct(value) }} />
       <span className="absolute inset-y-1 w-[2px] bg-ink" style={{ left: pct(target) }} />
     </div>
+  );
+}
+```
+
+## Distribution: percentiles and a histogram
+
+```ts
+/** Nearest-rank percentile of an ascending array: p50 is a value someone actually had. */
+export const percentile = (sorted: number[], p: number) =>
+  sorted.length ? sorted[Math.min(sorted.length - 1, Math.max(0, Math.ceil((p / 100) * sorted.length) - 1))] : NaN;
+
+/** Round-edged bins from the data's minimum (niceTicks picks the step); every value lands in exactly one bin. */
+export function histogram(values: number[], bins = 20) {
+  if (!values.length) return [];
+  const lo = Math.min(...values), hi = Math.max(...values);
+  const t = niceTicks(hi - lo || 1, bins), step = t[1] || 1, start = Math.floor(lo / step) * step;
+  const out = Array.from({ length: Math.floor((hi - start) / step) + 1 }, (_, i) =>
+    ({ from: +(start + i * step).toFixed(10), to: +(start + (i + 1) * step).toFixed(10), n: 0 }));
+  for (const v of values) out[Math.floor((v - start) / step)].n++;
+  return out;
+}
+```
+
+```tsx
+/** Bins past the threshold are warm; the median is an ink rule; the summary line is also the aria-label. */
+export function Histogram({ values, threshold, unit = 'ms' }: { values: number[]; threshold?: number; unit?: string }) {
+  const sorted = [...values].sort((a, b) => a - b), bins = histogram(sorted);
+  if (sorted.length < 20) return null;                        // too few for percentiles: draw a strip plot instead
+  const p50 = percentile(sorted, 50), p95 = percentile(sorted, 95);
+  const over = threshold == null ? 0 : sorted.filter(v => v > threshold).length / sorted.length;
+  const lo = bins[0].from, hi = bins[bins.length - 1].to, x = (v: number) => `${(100 * (v - lo)) / (hi - lo)}%`;
+  const top = Math.max(...bins.map(b => b.n));
+  const summary = `p50 ${int(p50)} ${unit} · p95 ${int(p95)} ${unit}` + (threshold != null ? ` · ${share(100 * over)} over ${int(threshold)} ${unit}` : '');
+  return (
+    <figure className="grid gap-2">
+      <figcaption className="text-[13px] text-muted tnum">{summary}</figcaption>
+      <div role="img" aria-label={summary} className="relative h-40">
+        <div className="absolute inset-0 flex items-end gap-px">
+          {bins.map(b => (
+            <span key={b.from} data-tip={`${int(b.from)}–${int(b.to)} ${unit}: ${plural(b.n, 'value')}`}
+              className={`flex-1 rounded-t-[3px] ${threshold != null && b.from >= threshold ? 'bg-warn/70' : 'bg-accent/25'}`}
+              style={{ height: `${(100 * b.n) / top}%` }} />
+          ))}
+        </div>
+        <span aria-hidden className="absolute inset-y-0 w-px bg-ink" style={{ left: x(p50) }}>
+          <span className="absolute -top-4 -translate-x-1/2 text-[11px] text-ink-2">p50</span></span>
+        {threshold != null && <span aria-hidden className="absolute inset-y-0 border-l border-dashed border-warn" style={{ left: x(threshold) }} />}
+      </div>
+      <div className="flex justify-between text-[11px] text-muted tnum"><span>{int(lo)} {unit}</span><span>{int(hi)} {unit}</span></div>
+    </figure>
   );
 }
 ```

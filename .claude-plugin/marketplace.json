@@ -6,8 +6,8 @@
     {
       "name": "dashboard-design",
       "source": "./",
-      "description": "Clean, honest, wordless dashboard UI: KPI cards, charts, heatmaps, bullet graphs, comparisons, ranked lists, date pickers, states, motion, trace waterfalls, layouts and a screenshot QA pass.",
-      "version": "2.4.0"
+      "description": "Clean, honest, wordless dashboard UI: KPI cards, charts, heatmaps, bullet graphs, comparisons, ranked lists, distributions, date pickers, time zones, states, motion, trace waterfalls, layouts and a screenshot QA pass.",
+      "version": "2.5.0"
     }
   ]
 }

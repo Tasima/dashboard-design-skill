@@ -4,12 +4,15 @@ Before building a new dashboard, propose **two** of these by name with one line 
 question, and let the user pick. Never default to the same strip-chart-lists page for every brief. Widths, grids and
 phones for whichever you pick: [layout.md](layout.md). Live examples: [inspiration.md](inspiration.md).
 
-Each layout names its question, its wireframe (desktop, 12 columns), when it wins and when it does not.
+Each layout names its question, its scan path (layout.md → Scan path), its wireframe (desktop, 12 columns), when it
+wins and when it does not.
 
 ## 1. Classic strip
 
 "How is it going, and what's driving it?" The analytics default: a KPI strip, one chart the selected tile drives,
 then ranked lists in pairs.
+
+Scan: layer cake. A Z across the KPI strip and chart, then an F down the lists.
 
 ```
 [ range · filter · updated ]
@@ -27,6 +30,8 @@ Fathom, OpenPanel. Loses: monitoring (problems hide in the lists), anything with
 "Which of my metrics moved?" A grid of metric cards, each with its own small chart and a "from $X" baseline, plus a
 side column for what moved and a live feed.
 
+Scan: Z. The metric that matters most top-left, what moved top-right, the live feed last.
+
 ```
 [ MRR + chart ][ Net revenue + chart ] [ Breakdown: what moved ]
 [ Fees + chart ][ Other + chart      ] [ Live feed            ]
@@ -39,6 +44,8 @@ most; give it the hero instead.
 
 "Is anything broken right now, and since when?" An overall state banner, the open incident with its timeline, then
 one row per service of daily bars.
+
+Scan: F. The state banner across the top, then service names down the left; a down service sorts first.
 
 ```
 [ ● All systems operational · 09:45 UTC ]
@@ -54,6 +61,8 @@ the bad days.
 
 "Who needs attention today?" A heatmap (entities × days) is the main view; problem cells carry their action.
 
+Scan: F. Row labels down the left edge; a row with a problem cell gets a warm cue on its label too.
+
 ```
 [ KPI ][ KPI ][ KPI ][ KPI ]
 [ heatmap: rows = classes/clients, cols = days   ][ needs attention: 3 ]
@@ -66,6 +75,8 @@ Wins: many similar entities checked daily (classes, clients, stores, servers); t
 
 "Who is winning, and who is moving?" Ranked rows of logo, name, value, delta and a sparkline, often in two columns,
 with one trend chart above.
+
+Scan: F. Rank and name on the left edge; a mover's delta pill sits next to the name on phones.
 
 ```
 [ usage over time (stacked, ≤6 series + Other) ]
@@ -81,6 +92,8 @@ matter, only thresholds.
 "Where is it happening?" A choropleth fills the first screen, one sequential scale, events as markers of a different
 shape and hue, a location filter at the top.
 
+Scan: Z. Filter top-left, legend top-right, the explore tabs as the bottom sweep.
+
 ```
 [ location: Worldwide ▾ ]
 [ map ······························ legend ]
@@ -95,6 +108,8 @@ ranked country list with flags reads faster.
 "Readable from across the room." Four to eight giant numbers, each over a faint sparkline, one colour for normal and
 one for the single bad number; no controls, auto-refresh, the time in a corner.
 
+Scan: Z. The health number top-left, the time and zone top-right, trends along the bottom.
+
 ```
 [   549   ][  3483  ][   433   ][   86   ]   ← only the bad one is red
 [ trend chart ··········][ trend chart ·········· ]
@@ -106,6 +121,8 @@ Wins: TV in an office, on-call screens. Seen in Grafana. Keep it wordless: no in
 
 "Show me everything, then one thing in depth." A dense list on the left (each row: name, sparkline, value, delta
 pill), the selected item's detail on the right.
+
+Scan: F. The list's left edge first, then the detail; flagged rows sort to the top of the list.
 
 ```
 [ search ][                                   ]
@@ -119,12 +136,12 @@ the list is the screen and the detail pushes.
 
 ## Choosing two
 
-| The screen's question | First pick | Second pick |
-|---|---|---|
-| How is it going, what's driving it? | Classic strip | Control center |
-| Which of my metrics moved? | Control center | Classic strip |
-| Is anything broken? | Status board | Wall |
-| Who needs attention today? | Monitor grid | List and detail |
-| Who is winning or moving? | Leaderboard | List and detail |
-| Where is it happening? | Map hero | Classic strip with a country list |
-| What is the room looking at? | Wall | Status board |
+| The screen's question | First pick | Second pick | Scan (first pick) |
+|---|---|---|---|
+| How is it going, what's driving it? | Classic strip | Control center | Layer cake |
+| Which of my metrics moved? | Control center | Classic strip | Z |
+| Is anything broken? | Status board | Wall | F |
+| Who needs attention today? | Monitor grid | List and detail | F |
+| Who is winning or moving? | Leaderboard | List and detail | F |
+| Where is it happening? | Map hero | Classic strip with a country list | Z |
+| What is the room looking at? | Wall | Status board | Z |
