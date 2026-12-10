@@ -1,6 +1,6 @@
 ---
 name: dashboard-design
-description: Clean, honest dashboard UI for web and SwiftUI — KPI cards, charts, heatmaps, bullet graphs, funnels, cohort grids, uptime bars, leaderboards, trace waterfalls, comparison periods, ranked breakdowns, date range pickers, filters, empty and loading states, motion and interaction (hover scrub, live numbers, drill-through, bulk actions), wide and phone layouts, ten playbooks (SaaS revenue, product, e-commerce, ads, AI usage, ops, support, finance, school) and eight named layouts, plus a screenshot QA pass. Use when building, redesigning or critiquing an analytics, revenue, metrics, school or admin dashboard, a stats page, or any data-heavy screen.
+description: Clean, honest dashboard UI for web and SwiftUI — KPI cards, charts, heatmaps, bullet graphs, funnels, cohort grids, distributions (histogram, percentile band), uptime bars, leaderboards, trace waterfalls, comparison periods, ranked breakdowns, date range pickers, time zones, filters, empty and loading states, motion and interaction (hover scrub, live numbers, drill-through, bulk actions), wide and phone layouts with Z and F scan paths, ten playbooks (SaaS revenue, product, e-commerce, ads, AI usage, ops, support, finance, school) and eight named layouts, plus a screenshot QA pass. Use when building, redesigning or critiquing an analytics, revenue, metrics, school or admin dashboard, a stats page, or any data-heavy screen.
 ---
 
 # Dashboard design
@@ -35,15 +35,17 @@ The perception behind these words (encoding ladder, colour rules, scales, bullet
 1. **Name the question.** Start from the closest playbook in [references/playbooks.md](references/playbooks.md)
    (SaaS revenue, product, e-commerce, ads, AI usage, ops, support, finance, school), then write the screen's one
    question, the 3–6 numbers that answer it, the problem rules as numbers ("CPL above 1.2× target on 2 of the last 3
-   days", "attendance below 85%"), and the action for each problem. Seed a fixed fixture that triggers every problem
+   days", "attendance below 85%"), and the action for each problem. Ask which time zone(s) the readers and the data
+   live in when the brief doesn't say (components.md → Time zone). Seed a fixed fixture that triggers every problem
    and write its expected answers now, before any UI (qa.md → Known totals). Done when the four lists, the fixture
    and the expected answers exist.
 2. **Pick a form for each number** from the encoding ladder (perception.md): position or length for quantity, a
-   heatmap only for a grid, a bullet graph against a target, a sparkline for history. Done when every number has a
-   form and a one-line reason.
+   heatmap only for a grid, a bullet graph against a target, a sparkline for history, a percentile and its
+   distribution when the spread or the tail is the question. Done when every number has a form and a one-line reason.
 3. **Pick a layout, then the hierarchy.** For a new screen, propose two named layouts from
    [references/layout-ideas.md](references/layout-ideas.md) with one line each and let the user choose. Then lay
-   out: header (title, range, filter) → KPI cards → the main view (the answer, and for monitoring the grid or list
+   out along the layout's scan path (Z for a sparse screen, F for a dense one; layout.md → Scan path): header
+   (title, range, filter) → KPI cards → the main view (the answer, and for monitoring the grid or list
    where problems show) → breakdowns → detail lists. Most important top-left; cards in a row hold similar amounts of
    content; on a monitoring screen the KPI cards and the problem view fit above the fold. Widths, grids, phones:
    [references/layout.md](references/layout.md). Done when the eye has one obvious path and no card is half empty.
@@ -94,6 +96,11 @@ the worked example of that failure and its fix:
 - **Say it once**: a number shown twice agrees, and appears once as a claim.
 - **Attention lives on the data**: the problem is flagged where it appears (a warm heatmap cell, a red chip) with
   its action beside it, not restated in a sentence elsewhere.
+- **Spread, not just the middle**: a skewed metric (latency, order value, wait time) is a median or p95 on the tile,
+  never a mean; its histogram or percentile band is the closer look (perception.md → Distributions).
+- **Time zone when it matters**: shown only when readers span zones, the data's zone differs, buckets would shift a
+  day, or events carry clock times; then once, in the freshness pill. Days are always cut in the zone the screen
+  names.
 - **Selection** is a soft tinted fill with a faint ring.
 - **Share bars** are slim 3 px rounded tracks along the row's bottom edge.
 - **Controls are custom and calm**: a popover calendar for dates; a menu grid for phone navigation; segmented tabs

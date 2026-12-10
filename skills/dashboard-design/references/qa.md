@@ -10,7 +10,9 @@ Screenshots catch broken layouts, not three components agreeing on the same wron
 
 1. **Seed a small fixed dataset** (a fixture, or the app's sample-data switch with a fixed seed) and work out the
    expected answers outside the dashboard's code: by hand, or in a script that doesn't import its queries. Period
-   total, previous-period total and delta, busiest day, the top row of each ranked list and its share.
+   total, previous-period total and delta, busiest day, the top row of each ranked list and its share. Put one event
+   at 23:30 in the display zone (components.md → Time zone): it must land on that day, not the next, in every
+   component.
 2. **Check each component on its own** against those answers, reading what it renders rather than shared state:
    - KPI tile: the number and the delta as displayed.
    - Chart: the plotted series summed over the range equals the tile total; the peak is the busiest day.
@@ -41,6 +43,8 @@ Done when the count is zero, or each remaining sentence has a written reason.
 Look at the full screenshot for one second (or blur it) and note where the eye lands first, second, third.
 
 - First on the screen's answer or on the problem; never on a logo, a decoration or a healthy number.
+- Then along the layout's scan path (layout.md → Scan path): Z on a sparse screen, F down a dense one. A problem
+  pulls the eye off the path, and that is correct; a healthy element doing the same is not.
 - Every problem from the build's first step is visible without hovering, and is the most salient mark in its card.
 - Healthy data is calm: if more than a few marks per card are bright, nothing is.
 
@@ -119,6 +123,13 @@ Done when the landing order matches the question and the problem list.
 | A ticking number or timer that twitches sideways | Tabular figures on every number that can change |
 | Rows that reshuffle under the pointer as live data arrives | Hold the order while hovered; a "3 new" pill instead |
 | A compact balance rounded up ($999,999 shown as $1.0M) | Truncate: $999.9K; exact value in the tooltip |
+| The mean of a skewed metric (latency, order value) as the headline | Median or p95 on the tile; the histogram one click away |
+| A p95 over a dozen values | The dots and the count; percentiles from ~20 values |
+| A box plot on a screen for non-analysts | Histogram or strip plot, threshold marked |
+| Clock times with no zone, read in several zones | The zone in the freshness pill ("Updated 09:45 CAT") |
+| A "UTC" label on a one-zone team's daily totals | Drop it; cut the days in their zone |
+| The label names one zone, the days are cut in another | One display zone for label, buckets and "today" |
+| The problem sits off the scan path (far right of a dense row, bottom of a Z) | Move it onto the path, or give it a left-edge cue |
 
 ## Tailwind v4 gotchas met in practice
 

@@ -200,6 +200,49 @@ perception.md).
 - Rows of bullet graphs share one layout and stack like a ranked list; each row: label, bullet, value.
 - Future target: show actual and projected segments, so "on track?" reads today.
 
+## Distribution (histogram, percentile band, strip plot)
+
+For: how values spread (latency, response time, order value, ticket age), when the decision is about the tail or
+the outliers. When to use which form: perception.md → Distributions.
+
+- **Tile first.** The KPI tile shows the percentile the decision is about, named ("p95 910 ms", "Median 4h 12m");
+  the distribution opens from it or sits in the closer-look row. Never the mean of a skewed metric.
+- **Histogram**: vertical bars on round bin edges (10–30 bins, `niceTicks`), 1 px gap, pale entity fill like other
+  bars; the bins past the threshold (SLA, target) take `warn`, so "how much is over" is the most salient mark. The
+  median as a thin ink rule with a small "p50" label at the top; the threshold as a dashed rule with its value. The
+  x axis is the measure (ms, $, hours), the y axis the count, both with round ticks.
+- Summary line above, numbers only: "p50 240 ms · p95 910 ms · 6% over 800 ms". The same sentence is the
+  `aria-label`.
+- Comparing periods: the previous period as a grey outline histogram on the same bins, never a second coloured one.
+- **Percentile band** (tail over time): p50 as the solid entity line, p95 as the same hue at ~40%, the band between
+  them at ~10%; the threshold dashed. Tooltip: date, p50, p95, p99, count.
+- **Strip plot** (under ~50 values): one dot per value on one axis, jittered vertically by a few px, the median as a
+  short ink tick, dots past the threshold warm. Each dot is a hit target that names its item.
+- **Box plot** only on analyst screens comparing 3–8 groups: box = p25–p75, ink median line, whiskers to p5–p95,
+  dots beyond; groups sorted by median.
+- Trap: a mean marker on a skewed histogram points at a value almost nobody had. Mark the median.
+- Trap: a p95 over 12 requests. Below ~20 values show the dots and the count, not a percentile.
+- Trap: bins that differ between two compared periods. The shapes cannot be compared; fix the edges.
+
+## Time zone (situational)
+
+Most screens need no zone on them (Wordless). It appears when leaving it off would let two readers see two
+different days, or a reader misread when something happened.
+
+- **Show it** when any of these hold: readers sit in more than one zone; the data's zone differs from the readers'
+  (a server log in UTC, a store in another country); day, week or hour buckets would fall on a different day for
+  some reader; the screen shows clock times of events (incidents, deploys, traces, live feeds); or the user asks.
+- **Leave it off** for a team in one zone looking at totals in that zone. A "UTC" label there is noise.
+- **Where**: inside the freshness pill ("Updated 09:45 CAT"), in the calendar footer, and in the tooltip of a day or
+  hour bucket ("Tue 28 Oct, 00:00–24:00 CAT"). The abbreviation on screen, the full name ("Africa/Harare") in its
+  tooltip. Never a banner, never on every card.
+- **Buckets follow the label**: the zone the screen names is the zone days and hours are cut in, and "today" is
+  today there. A label that says CAT over buckets cut in UTC is two answers to one question.
+- When readers span zones, pick one display zone for the organisation (or let a reader switch it from the pill) and
+  say it once; mixed zones on one screen are never acceptable.
+- Trap: `Intl`'s short zone name is often an offset ("GMT+2"), not the name people use ("CAT"). Keep a small map of
+  the names your readers use, with the offset as the fallback (snippets.md → Time zone).
+
 ## Segmented share bar
 
 For: a total split into a few ordered parts (debt by age, tickets by priority).

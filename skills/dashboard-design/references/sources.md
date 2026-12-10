@@ -28,6 +28,13 @@ books; the books themselves were not reproduced. Their rules live in [perception
   midpoint), classed vs unclassed (thresholds, readable ranges).
 - **IBM Carbon** — presentation vs exploration dashboards, F-pattern priority, one colour per dataset everywhere,
   white space.
+- **Kara Pernice, Nielsen Norman Group** — "F-Shaped Pattern of Reading on the Web: Misunderstood, But Still
+  Relevant (Even on Mobile)" (2017): the F appears on weakly formatted pages and makes readers miss what sits right
+  of the left edge; layer-cake, spotted, marking, bypassing and commitment patterns; design so the left edge and the
+  first words carry the meaning. https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/
+- **The Z-pattern and the Gutenberg diagram** — a layout heuristic from editorial design for sparse pages (top
+  sweep, diagonal, bottom sweep), not an eye-tracking finding. Used here for placement on sparse screens only; the
+  salience test decides.
 - **WCAG 2.2** — 1.4.1 (colour never alone), 1.4.11 (3:1 for data marks), 1.4.3 (text in charts), 1.1.1 (a text
   alternative per chart).
 

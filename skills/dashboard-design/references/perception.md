@@ -44,6 +44,33 @@ Pick the mark with the real, messy data, not a neat sample (Apple, WWDC22): nois
 empty week. Lines between alternating zeros turn into zigzags that hide the values; bars keep zeros readable and
 their total weight still reads as the total.
 
+### Distributions: when the average lies
+
+A total or a trend says how much; a distribution says how it is spread. Reach for one when the decision depends on
+the spread, the tail or the outliers, not on the sum: latency and response times, order value, session length,
+ticket age, delivery time. When only the total or the trend matters, skip it.
+
+- **The headline is a percentile, never the mean of a skewed metric.** Latency, money and durations have long
+  tails: one 30 s request drags a mean far from what anyone felt. The number on the tile is the median (p50) or the
+  tail the promise is about (p95, p99), named on the tile ("p95 910 ms").
+- **The distribution is the closer look**, not the first glance (Monitor step 3): the tile carries the percentile,
+  the chart opens from it or sits below the problem view. A first-time reader decodes a percentile number in a
+  glance; a histogram takes a few seconds; a box plot takes training.
+- **Pick the form by the question**, simplest that answers it:
+
+| Question | Form |
+|---|---|
+| Is the tail getting worse over time? | Percentile band: p50 line, p95 line, the band between |
+| What shape is it? Two peaks? How much is past the limit? | Histogram, with the threshold marked |
+| A handful of values (under ~50) | Strip plot: one dot per value on one axis, the median as a tick |
+| 3–8 groups compared on an analyst screen | Box plot (median, quartiles, whiskers), sorted by median |
+
+- **Two peaks mean two populations** (cache hits and misses, mobile and desktop, two plans): no single "typical"
+  value exists, and a percentile alone hides it. Show the histogram, and split by the cause when it is known.
+- **Few points, no percentiles.** Below ~20 values a p95 is one value with a label; draw the dots instead.
+- Bin width decides what a histogram says: too fine and noise looks like structure, too coarse and the second peak
+  vanishes. Round bin edges, 10–30 bins, the same bins when two periods are compared.
+
 ### Axes and gridlines
 
 - **Fixed range** when the bounds are known (0–100% for a rate, a battery, attendance), so full and empty read at a
